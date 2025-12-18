@@ -1,0 +1,97 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:MinerMonitor.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="MinerMonitor.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="MinerMonitor">
+
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+<DockPanel Margin="20">
+        
+        <!-- 顶部标题 -->
+        <TextBlock DockPanel.Dock="Top"
+                   Text="矿机状态监控"
+                   FontSize="26"
+                   FontWeight="Bold"
+                   Foreground="White"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,20"/>
+
+        <!-- 状态区 -->
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Spacing="20"
+                    DockPanel.Dock="Top">
+
+            <!-- IP 状态 -->
+            <Border Background="{Binding IpStatusColor}"
+                    CornerRadius="8"
+                    Padding="12"
+                    Width="150"
+                    Height="80">
+                <StackPanel HorizontalAlignment="Center">
+                    <TextBlock Text="IP" Foreground="#ccc" FontWeight="Bold" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding Ip}" Foreground="White" FontSize="16" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding IpStatus}" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <!-- 矿机在线数 -->
+            <Border Background="{Binding MinerStatusColor}"
+                    CornerRadius="8"
+                    Padding="12"
+                    Width="150"
+                    Height="80">
+                <StackPanel HorizontalAlignment="Center">
+                    <TextBlock Text="在线矿机数" Foreground="#ccc" FontWeight="Bold" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding ActiveMiners}" Foreground="White" FontSize="16" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding MinerStatus}" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <!-- 算力 -->
+            <Border Background="#333"
+                    CornerRadius="8"
+                    Padding="12"
+                    Width="150"
+                    Height="80">
+                <StackPanel HorizontalAlignment="Center">
+                    <TextBlock Text="算力" Foreground="#ccc" FontWeight="Bold" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding HashratePh, StringFormat={}{0:F3} PH/s}" Foreground="White" FontSize="16" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+
+        <!-- 更新时间 -->
+        <TextBlock DockPanel.Dock="Top"
+                   Text="{Binding LastUpdateTime}"
+                   FontSize="18"
+                   FontWeight="Bold"
+                   Foreground="#000000"
+                   HorizontalAlignment="Center"
+                   Margin="0,20,0,10"/>
+
+        <!-- 底部按钮 -->
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Spacing="20"
+                    DockPanel.Dock="Bottom">
+            <Button Content="开始监控"
+                    Command="{Binding RefreshCommand}"
+                    Width="120"
+                    Height="40"
+                    FontSize="16"
+                    Background="#2d89ef"
+                    Foreground="White"/>
+        </StackPanel>
+    </DockPanel>
+</Window>
